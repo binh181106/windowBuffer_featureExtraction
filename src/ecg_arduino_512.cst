@@ -1,0 +1,35 @@
+// ACG525 (GW5A-LV25UG324C2/I1) Pin Constraints — Standalone 512-Sample UART Compare
+
+// System Clock & Reset Key
+IO_LOC  "sys_clk" T9;
+IO_PORT "sys_clk" IO_TYPE=LVCMOS33;
+
+IO_LOC  "key0_n" B16;
+IO_PORT "key0_n" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// UART TX & RX (115200 bps, ACG525 USB-UART)
+IO_LOC  "uart_txd" V8;
+IO_PORT "uart_txd" IO_TYPE=LVCMOS33;
+
+IO_LOC  "uart_rxd" U8;
+IO_PORT "uart_rxd" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// Onboard OLED SSD1306 (I2C, Port P9)
+IO_LOC  "oled_scl" R3;
+IO_PORT "oled_scl" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+IO_LOC  "oled_sda" T3;
+IO_PORT "oled_sda" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// Status LEDs
+IO_LOC  "status_led[0]" D14;
+IO_PORT "status_led[0]" IO_TYPE=LVCMOS33;
+
+IO_LOC  "status_led[1]" C14;
+IO_PORT "status_led[1]" IO_TYPE=LVCMOS33;
+
+IO_LOC  "status_led[2]" B9;
+IO_PORT "status_led[2]" IO_TYPE=LVCMOS33;
+
+IO_LOC  "status_led[3]" A9;
+IO_PORT "status_led[3]" IO_TYPE=LVCMOS33;

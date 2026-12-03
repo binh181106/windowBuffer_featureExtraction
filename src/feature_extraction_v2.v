@@ -23,7 +23,8 @@ module feature_extraction_v2 #(
     parameter NUM_SAMPLES    = 512,
     parameter FS             = 360,
     parameter REFRACTORY_CNT = 50,
-    parameter ADAPTIVE_RR    = 0
+    parameter ADAPTIVE_RR    = 0,
+    parameter PRE_SCALE_Q412 = 0
 ) (
     input  wire                              clk,
     input  wire                              rst_n,
@@ -364,10 +365,19 @@ module feature_extraction_v2 #(
                     if (sample_s < min_reg)
                         min_reg <= sample_s;
 
-                    // 3. 3-state Zero Crossing (>0, <0, ==0)
-                    if ((sample_cnt > 10'd0) && (curr_sign != prev_sign))
-                        zc_cnt <= zc_cnt + 16'd1;
-                    prev_sign <= curr_sign;
+                    // 3. Zero Crossing: when PRE_SCALE_Q412!=0 ignore integer-0 baseline chatter
+                    //    so hardware matches float32 sign reversals (+ <-> -).
+                    if (PRE_SCALE_Q412 != 0) begin
+                        if (curr_sign != 2'b00) begin
+                            if ((prev_sign != 2'b00) && (curr_sign != prev_sign))
+                                zc_cnt <= zc_cnt + 16'd1;
+                            prev_sign <= curr_sign;
+                        end
+                    end else begin
+                        if ((sample_cnt > 10'd0) && (curr_sign != prev_sign))
+                            zc_cnt <= zc_cnt + 16'd1;
+                        prev_sign <= curr_sign;
+                    end
 
                     // 4. R-peak detection with 16-bit signed threshold & refractory
                     if (rr_scan_active) begin
@@ -413,8 +423,10 @@ module feature_extraction_v2 #(
                         end
                         win_seen <= 1'b1;
                     end
-                    // f_max: signed [-8..+7] -> [-32768..+28672], saturate [-32768..+32767]
-                    if (max_reg > 8'sd7) begin
+                    // f_max: PRE_SCALE_Q412=1 -> /16 (max_reg <<< 8, covers -128..+127 exact)
+                    if (PRE_SCALE_Q412 != 0) begin
+                        f_max <= $signed({max_reg, 8'd0});
+                    end else if (max_reg > 8'sd7) begin
                         f_max    <= Q412_POS_MAX;
                         overflow <= 1'b1;
                     end else if (max_reg < -8'sd8) begin
@@ -424,24 +436,47 @@ module feature_extraction_v2 #(
                         f_max <= $signed({max_reg[3:0], 12'd0});
                     end
 
-                    // f_peak: |peak| * 4096, saturate at 32767
-                    if (peak_abs_reg > 8'd7) begin
+                    // f_peak: PRE_SCALE_Q412=1 -> /16 (peak_abs_reg << 8, covers 0..127.996)
+                    if (PRE_SCALE_Q412 != 0) begin
+                        if (peak_abs_reg[7]) begin
+                            f_peak   <= Q412_POS_MAX;
+                            overflow <= 1'b1;
+                        end else begin
+                            f_peak <= $signed({1'b0, peak_abs_reg[6:0], 8'd0});
+                        end
+                    end else if (peak_abs_reg > 8'd7) begin
                         f_peak   <= Q412_POS_MAX;
                         overflow <= 1'b1;
                     end else begin
                         f_peak <= $signed({1'b0, peak_abs_reg[2:0], 12'd0});
                     end
 
-                    // f_ptp: (max - min) * 4096, saturate at 32767
-                    if (ptp_span > 9'd7) begin
+                    // f_ptp: PRE_SCALE_Q412=1 -> /32 (ptp_span << 7, covers 0..255 exact)
+                    if (PRE_SCALE_Q412 != 0) begin
+                        if (ptp_span[8]) begin
+                            f_ptp    <= Q412_POS_MAX;
+                            overflow <= 1'b1;
+                        end else begin
+                            f_ptp <= $signed({1'b0, ptp_span[7:0], 7'd0});
+                        end
+                    end else if (ptp_span > 9'd7) begin
                         f_ptp    <= Q412_POS_MAX;
                         overflow <= 1'b1;
                     end else begin
                         f_ptp <= $signed({1'b0, ptp_span[2:0], 12'd0});
                     end
 
-                    // f_zc: zc_cnt / 512 * 4096 = zc_cnt << 3 (max 4088)
-                    f_zc <= $signed({zc_cnt[12:0], 3'd0});
+                    // f_zc: PRE_SCALE_Q412=1 -> *32 (zc_cnt << 8, covers 0..0.25 with inv_scale/32=5.05)
+                    if (PRE_SCALE_Q412 != 0) begin
+                        if (zc_cnt > 16'd127) begin
+                            f_zc     <= Q412_POS_MAX;
+                            overflow <= 1'b1;
+                        end else begin
+                            f_zc <= $signed({1'b0, zc_cnt[6:0], 8'd0});
+                        end
+                    end else begin
+                        f_zc <= $signed({zc_cnt[12:0], 3'd0});
+                    end
 
                     abs_sum_reg <= abs_sum;
                     state       <= S_CALC_VAR_SQ;
@@ -456,7 +491,15 @@ module feature_extraction_v2 #(
                 // Variance Q4.12 + Launch Sqrt #0 (rms_full)
                 // -------------------------------------------------------------
                 S_CALC_VAR: begin
-                    if (var_ovf) begin
+                    if (PRE_SCALE_Q412 != 0) begin
+                        // f_var / 64 (>> 6): covers 0..511.98 in Q4.12
+                        if (|var_q412[27:21]) begin
+                            f_var    <= Q412_POS_MAX;
+                            overflow <= 1'b1;
+                        end else begin
+                            f_var <= $signed({1'b0, var_q412[20:6]});
+                        end
+                    end else if (var_ovf) begin
                         f_var    <= Q412_POS_MAX;
                         overflow <= 1'b1;
                     end else begin
@@ -479,8 +522,16 @@ module feature_extraction_v2 #(
                     if (sq_cnt == 5'd20) begin
                         case (sq_sel)
                             2'd0: begin
-                                rms_full_q <= sq_root;
-                                if (sq_root > 20'd32767) begin
+                                rms_full_q <= sq_root; // keep unshifted for f_crest division
+                                if (PRE_SCALE_Q412 != 0) begin
+                                    // f_rms / 8 (>> 3): covers 0..63.998 in Q4.12
+                                    if (|sq_root[19:18]) begin
+                                        f_rms    <= Q412_POS_MAX;
+                                        overflow <= 1'b1;
+                                    end else begin
+                                        f_rms <= $signed({1'b0, sq_root[17:3]});
+                                    end
+                                end else if (sq_root > 20'd32767) begin
                                     f_rms    <= Q412_POS_MAX;
                                     overflow <= 1'b1;
                                 end else begin
@@ -589,7 +640,15 @@ module feature_extraction_v2 #(
                     if (div_cnt == 6'd32) begin
                         case (div_sel)
                             3'd0: begin
-                                if (div_quot > 32'd32767) begin
+                                if (PRE_SCALE_Q412 != 0) begin
+                                    // f_crest / 2 (>> 1): covers 0..15.9995 in Q4.12
+                                    if (|div_quot[31:16]) begin
+                                        f_crest  <= Q412_POS_MAX;
+                                        overflow <= 1'b1;
+                                    end else begin
+                                        f_crest <= $signed({1'b0, div_quot[15:1]});
+                                    end
+                                end else if (div_quot > 32'd32767) begin
                                     f_crest  <= Q412_POS_MAX;
                                     overflow <= 1'b1;
                                 end else begin
@@ -600,7 +659,15 @@ module feature_extraction_v2 #(
                             end
 
                             3'd1: begin
-                                if (div_quot > 32'd32767) begin
+                                if (PRE_SCALE_Q412 != 0) begin
+                                    // f_half_ratio / 2 (>> 1): covers 0..15.9995 in Q4.12
+                                    if (|div_quot[31:16]) begin
+                                        f_half_ratio <= Q412_POS_MAX;
+                                        overflow     <= 1'b1;
+                                    end else begin
+                                        f_half_ratio <= $signed({1'b0, div_quot[15:1]});
+                                    end
+                                end else if (div_quot > 32'd32767) begin
                                     f_half_ratio <= Q412_POS_MAX;
                                     overflow     <= 1'b1;
                                 end else begin
