@@ -1,0 +1,122 @@
+[
+ {
+  "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_acm108_board.v",
+  "InstLine" : 13,
+  "InstName" : "top_ecg_acm108_board",
+  "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_acm108_board.v",
+  "ModuleLine" : 13,
+  "ModuleName" : "top_ecg_acm108_board",
+  "SubInsts" : [
+   {
+    "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_acm108_board.v",
+    "InstLine" : 72,
+    "InstName" : "u_sys",
+    "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+    "ModuleLine" : 12,
+    "ModuleName" : "top_ecg_system",
+    "SubInsts" : [
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 104,
+      "InstName" : "u_adc_if",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/adc_interface_acm108.v",
+      "ModuleLine" : 15,
+      "ModuleName" : "adc_interface_acm108"
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 118,
+      "InstName" : "u_uart_rx",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/uart_rx.v",
+      "ModuleLine" : 10,
+      "ModuleName" : "uart_rx"
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 160,
+      "InstName" : "u_window",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/window_buffer.v",
+      "ModuleLine" : 20,
+      "ModuleName" : "window_buffer",
+      "SubInsts" : [
+       {
+        "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/window_buffer.v",
+        "InstLine" : 128,
+        "InstName" : "u_hw_buffer",
+        "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/gowin_sdpb/gowin_sdpb.v",
+        "ModuleLine" : 10,
+        "ModuleName" : "Gowin_SDPB"
+       }
+      ]
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 186,
+      "InstName" : "u_feature",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/feature_extraction_v2.v",
+      "ModuleLine" : 20,
+      "ModuleName" : "feature_extraction_v2"
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 215,
+      "InstName" : "u_ctrl_fsm",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/control_fsm.v",
+      "ModuleLine" : 20,
+      "ModuleName" : "control_fsm"
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 240,
+      "InstName" : "u_hr",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/hr_top.v",
+      "ModuleLine" : 3,
+      "ModuleName" : "hr_top",
+      "SubInsts" : [
+       {
+        "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/hr_top.v",
+        "InstLine" : 102,
+        "InstName" : "u_rom",
+        "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/gowin_dpb/gowin_dpb.v",
+        "ModuleLine" : 10,
+        "ModuleName" : "Gowin_DPB"
+       }
+      ]
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 273,
+      "InstName" : "u_apb",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/apb_slave_if.v",
+      "ModuleLine" : 6,
+      "ModuleName" : "apb_slave_if"
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 301,
+      "InstName" : "u_seq",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/demo_apb_seq.v",
+      "ModuleLine" : 20,
+      "ModuleName" : "demo_apb_seq"
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 319,
+      "InstName" : "u_pz",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/ecg_uart_packetizer.v",
+      "ModuleLine" : 21,
+      "ModuleName" : "ecg_uart_packetizer"
+     },
+     {
+      "InstFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+      "InstLine" : 353,
+      "InstName" : "u_uart_tx",
+      "ModuleFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/uart_tx.v",
+      "ModuleLine" : 11,
+      "ModuleName" : "uart_tx"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="top_ecg_acm108_board" Register="36" Alu="24" Lut="10" T_Register="2432(36)" T_Alu="880(24)" T_Lut="3812(10)" T_MULTALU27X18="1(0)" T_MULT12X12="1(0)" T_MULT27X36="1(0)" T_Bsram="2(0)">
+ <SubModule name="u_sys" Register="16" Lut="37" T_Register="2396(16)" T_Alu="856(0)" T_Lut="3802(37)" T_MULTALU27X18="1(0)" T_MULT12X12="1(0)" T_MULT27X36="1(0)" T_Bsram="2(0)">
+  <SubModule name="u_adc_if" Register="84" Alu="12" Lut="138" T_Register="84(84)" T_Alu="12(12)" T_Lut="138(138)"/>
+  <SubModule name="u_window" Register="51" Alu="16" Lut="92" T_Register="51(51)" T_Alu="16(16)" T_Lut="92(92)" T_Bsram="1(0)">
+   <SubModule name="u_hw_buffer" Bsram="1" T_Bsram="1(1)"/>
+  </SubModule>
+  <SubModule name="u_feature" Register="663" Alu="288" Lut="1157" MULTALU27X18="1" MULT12X12="1" T_Register="663(663)" T_Alu="288(288)" T_Lut="1157(1157)" T_MULTALU27X18="1(1)" T_MULT12X12="1(1)"/>
+  <SubModule name="u_ctrl_fsm" Register="50" Lut="104" T_Register="50(50)" T_Lut="104(104)"/>
+  <SubModule name="u_hr" Register="1126" Alu="312" Lut="1874" MULT27X36="1" T_Register="1126(1126)" T_Alu="312(312)" T_Lut="1874(1874)" T_MULT27X36="1(1)" T_Bsram="1(0)">
+   <SubModule name="u_rom" Bsram="1" T_Bsram="1(1)"/>
+  </SubModule>
+  <SubModule name="u_apb" Register="18" Lut="19" T_Register="18(18)" T_Lut="19(19)"/>
+  <SubModule name="u_seq" Register="20" Lut="29" T_Register="20(20)" T_Lut="29(29)"/>
+  <SubModule name="u_pz" Register="332" Alu="228" Lut="288" T_Register="332(332)" T_Alu="228(228)" T_Lut="288(288)"/>
+  <SubModule name="u_uart_tx" Register="36" Lut="64" T_Register="36(36)" T_Lut="64(64)"/>
+ </SubModule>
+</Module>

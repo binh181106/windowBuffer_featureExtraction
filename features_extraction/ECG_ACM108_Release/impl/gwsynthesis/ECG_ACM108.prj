@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-synthesis-project>
+<Project>
+    <Version>beta</Version>
+    <Device id="GW5A-25A" package="UBGA324" speed="2" partNumber="GW5A-LV25UG324C2/I1"/>
+    <FileList>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\adc_interface_acm108.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\apb_slave_if.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\control_fsm.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\demo_apb_seq.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\ecg_uart_packetizer.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\feature_extraction_v2.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\gowin_dpb\gowin_dpb.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\gowin_sdpb\gowin_sdpb.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\hr_top.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\top_ecg_acm108_board.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\top_ecg_system.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\uart_tx.v" type="verilog"/>
+        <File path="E:\Antigravity\ECG\ECG_ACM108_Release\src\window_buffer.v" type="verilog"/>
+    </FileList>
+    <OptionList>
+        <Option type="disable_insert_pad" value="0"/>
+        <Option type="enable_dsrm" value="0"/>
+        <Option type="global_freq" value="100.000"/>
+        <Option type="looplimit" value="2000"/>
+        <Option type="output_file" value="E:\Antigravity\ECG\ECG_ACM108_Release\impl\gwsynthesis\ECG_ACM108.vg"/>
+        <Option type="print_all_synthesis_warning" value="0"/>
+        <Option type="ram_rw_check" value="0"/>
+        <Option type="vcc" value="0.9"/>
+        <Option type="verilog_language" value="verilog-2001"/>
+        <Option type="vhdl_language" value="vhdl-1993"/>
+    </OptionList>
+</Project>

@@ -1,0 +1,69 @@
+{
+ "Device" : "GW5A-25A",
+ "Files" : [
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/adc_interface_acm108.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/apb_slave_if.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/control_fsm.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/demo_apb_seq.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/ecg_uart_packetizer.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/feature_extraction_v2.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/gowin_dpb/gowin_dpb.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/gowin_sdpb/gowin_sdpb.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/hr_top.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_acm108_board.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/top_ecg_system.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/uart_tx.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/uart_rx.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "E:/Antigravity/ECG/ECG_ACM108_Release/src/window_buffer.v",
+   "Type" : "verilog"
+  }
+ ],
+ "IncludePath" : [
+
+ ],
+ "LoopLimit" : 2000,
+ "ResultFile" : "E:/Antigravity/ECG/ECG_ACM108_Release/impl/temp/rtl_parser.result",
+ "Top" : "",
+ "VerilogStd" : "verilog_2001",
+ "VhdlStd" : "vhdl_93"
+}
